@@ -18,6 +18,7 @@ from hr_assistant.vector_store import (
     vector_store_exists,
 )
 from hr_assistant.logger import get_logger
+from hr_assistant.tracing import check_langsmith_tracing
 
 logger = get_logger(__name__)
 
@@ -43,6 +44,7 @@ def build_vector_store_for_document(filepath: str = config.DATA_PATH):
 def build_hr_assistant(filepath: str = config.DATA_PATH):
     """Build the full RAG agent, ready to answer questions."""
     config.check_api_keys()
+    check_langsmith_tracing()
 
     vector_store = build_vector_store_for_document(filepath)
     retriever = get_retriever(vector_store)
