@@ -1,6 +1,9 @@
 """Step 5: wrap the retriever as a tool can call"""
 
 from langchain.tools import tool 
+from hr_assistant.logger import get_logger
+
+logger = get_logger(__name__)
 
 
 def create_search_tool(retriever):

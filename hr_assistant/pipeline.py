@@ -17,6 +17,9 @@ from hr_assistant.vector_store import (
     save_vector_store,
     vector_store_exists,
 )
+from hr_assistant.logger import get_logger
+
+logger = get_logger(__name__)
 
 
 def build_vector_store_for_document(filepath: str = config.DATA_PATH):

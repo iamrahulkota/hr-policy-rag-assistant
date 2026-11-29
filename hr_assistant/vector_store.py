@@ -6,6 +6,9 @@ from langchain_community.vectorstores import FAISS
 
 from hr_assistant import config
 from hr_assistant.embeddings import get_embeddings_model
+from hr_assistant.logger import get_logger
+
+logger = get_logger(__name__)
 
 
 # build the vector stor using the FAISS library
